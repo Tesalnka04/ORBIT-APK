@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'PoolAimOverlay_Final.zip'
+      - 'PoolAimOverlay_v1.5_PowerSpin.zip'
       - '.github/workflows/build-android.yml'
 
 permissions:
@@ -17,11 +17,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify and extract the new project
+      - name: Verify and extract the v1.5 PowerSpin project
         run: |
-          test -f PoolAimOverlay_Final.zip
+          test -f PoolAimOverlay_v1.5_PowerSpin.zip
           mkdir -p PoolAimOverlay
-          unzip -o PoolAimOverlay_Final.zip -d PoolAimOverlay
+          unzip -o PoolAimOverlay_v1.5_PowerSpin.zip -d PoolAimOverlay
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -49,7 +49,7 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: PoolAimOverlay-debug-APK
+          name: PoolAimOverlay-v1.5-PowerSpin-APK
           path: PoolAimOverlay/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
